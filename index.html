@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HeartLink Member Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="pageLoader" class="page-loader" role="status" aria-live="polite">
+      <div class="loader-card">
+        <div class="loader-heart" aria-hidden="true">
+          <span>💗</span>
+          <i>✨</i>
+        </div>
+        <p class="eyebrow">Made with love</p>
+        <h2>Getting your surprise ready</h2>
+        <div class="loader-progress" aria-hidden="true"><span></span></div>
+        <p class="loader-note">Just for you, Fay 💕</p>
+      </div>
+    </div>
+
+    <main class="app-shell">
+      <div class="floating-hearts" aria-hidden="true">
+        <span>💗</span>
+        <span>💕</span>
+        <span>💖</span>
+        <span>💞</span>
+        <span>💗</span>
+        <span>💖</span>
+      </div>
+
+      <section class="brand-panel" aria-label="HeartLink introduction">
+        <div class="brand-bar">
+          <a class="brand" href="#" aria-label="HeartLink home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s-7.2-4.35-9.33-8.38C.85 9.1 2.62 5.5 6.2 5.5c2.1 0 3.56 1.22 4.35 2.35.79-1.13 2.25-2.35 4.35-2.35 3.58 0 5.35 3.6 3.53 7.12C16.3 16.65 12 21 12 21Z" />
+              </svg>
+            </span>
+            <span>HeartLink</span>
+          </a>
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+            <span id="themeIcon" aria-hidden="true">🌙</span>
+          </button>
+        </div>
+
+        <div class="brand-copy">
+          <p class="eyebrow">A little corner of us</p>
+          <h1>You make ordinary days feel like a love story.</h1>
+          <p>A private little place to pause, smile, and remember just how loved you are.</p>
+        </div>
+
+        <div class="deco" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </section>
+
+      <section class="content-panel">
+        <div id="loginView" class="login-view">
+          <form id="loginForm" class="login-card" novalidate>
+            <div class="login-heading">
+              <p class="eyebrow">Welcome back</p>
+              <h2>Member login 💌</h2>
+              <p>Sign in for a little note and a reminder that you are loved. 💗</p>
+            </div>
+
+            <div class="field">
+              <label for="username">Username</label>
+              <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter username" required />
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="password-wrap">
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required />
+                <button id="togglePassword" class="toggle-password" type="button" aria-label="Show password">
+                  <svg id="eyeIcon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="remember">
+                <input id="remember" type="checkbox" />
+                <span>Remember me</span>
+              </label>
+              <a href="#" id="forgotLink">Forgot password?</a>
+            </div>
+
+            <p id="errorMessage" class="error-message" role="alert"></p>
+
+            <button class="primary-button" type="submit">
+              <span>Sign in</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+
+            <div class="demo-box">
+              <span>Demo account</span>
+              <strong>Username:</strong> Angela
+              <strong>Password:</strong> Enock123
+            </div>
+          </form>
+        </div>
+
+        <div id="profileView" class="profile-view" hidden>
+          <header class="profile-header">
+            <div>
+              <p class="eyebrow">A little note from Enock</p>
+              <h2 id="profileName">You, my forever love ❤️❤️❤️</h2>
+            </div>
+            <button id="logoutButton" class="logout-button" type="button">Log out</button>
+          </header>
+
+          <section class="profile-card">
+            <div class="avatar" aria-hidden="true">
+              <span id="avatarInitial">❤️</span>
+            </div>
+            <div class="profile-summary">
+              <h3 id="fullName">Fay Enock</h3>
+              <p>So loved and appreciated 💕</p>
+            </div>
+          </section>
+
+          <section class="photo-gallery-card" aria-labelledby="photoGalleryTitle">
+            <header class="photo-gallery-heading">
+              <p class="eyebrow">A little gallery for you 📸</p>
+              <h3 id="photoGalleryTitle">Your favorite memories</h3>
+            </header>
+            <div class="birthday-photo" role="group" aria-label="Fay Enock photo slideshow">
+              <img id="birthdayPhoto" src="fay-enock.jpg" alt="Photo of Fay Enock" />
+              <div id="birthdayPhotoPlaceholder" class="photo-placeholder" hidden>
+                <span aria-hidden="true">🎂 💐 💗</span>
+                <p>Add photos to start your slideshow</p>
+                <label class="photo-picker" for="birthdayPhotoInput">Add photos</label>
+              </div>
+              <span id="photoCounter" class="photo-counter" aria-live="off">Photo 1 of 1</span>
+              <button id="previousPhotoButton" class="slideshow-control previous" type="button" aria-label="Previous photo" hidden>‹</button>
+              <button id="nextPhotoButton" class="slideshow-control next" type="button" aria-label="Next photo" hidden>›</button>
+              <button id="slideshowToggle" class="slideshow-toggle" type="button" aria-label="Pause slideshow" aria-pressed="true" hidden>⏸</button>
+              <label id="changePhotoButton" class="photo-picker photo-change" for="birthdayPhotoInput">Add photos</label>
+              <input id="birthdayPhotoInput" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-describedby="photoError" multiple />
+              <p id="photoError" class="photo-error" role="alert"></p>
+            </div>
+          </section>
+
+          <section class="birthday-card" aria-labelledby="birthdayTitle">
+            <div class="birthday-copy">
+              <p class="eyebrow">A day all about you 🎈</p>
+              <h3 id="birthdayTitle">Happy Birthday, Fay Enock! 🎂</h3>
+              <p class="birthday-date">7 August</p>
+              <div class="birthday-countdown" aria-label="Countdown to your birthday">
+                <p id="countdownMessage" class="countdown-message">Counting down to your birthday</p>
+                <div id="countdownUnits" class="countdown-units" role="timer" aria-live="off">
+                  <div class="countdown-unit"><strong id="countdownDays">--</strong><span>Days</span></div>
+                  <div class="countdown-unit"><strong id="countdownHours">--</strong><span>Hours</span></div>
+                  <div class="countdown-unit"><strong id="countdownMinutes">--</strong><span>Minutes</span></div>
+                  <div class="countdown-unit"><strong id="countdownSeconds">--</strong><span>Seconds</span></div>
+                </div>
+                <p id="countdownToday" class="countdown-today" hidden>It’s your day! Happy Birthday! 🎉🎂</p>
+              </div>
+              <p>May your new year be filled with laughter, lovely surprises, and all the happiness your heart deserves. You make life brighter, and today we celebrate you. 💖</p>
+              <p class="birthday-signature">With all my love, Enock</p>
+            </div>
+          </section>
+
+          <section class="surprise-card" aria-labelledby="surpriseTitle">
+            <p class="eyebrow">One little surprise 🎁</p>
+            <h3 id="surpriseTitle">Something just for you</h3>
+            <button id="giftButton" class="gift-button" type="button" aria-expanded="false" aria-controls="giftMessage">
+              <span class="gift-illustration" aria-hidden="true">
+                <span class="gift-sparkle">✨</span>
+                <span class="gift-box">
+                  <span class="gift-lid"><span class="gift-bow"><i></i><i></i></span></span>
+                  <span class="gift-base"></span>
+                </span>
+              </span>
+              <span id="giftButtonLabel">Open your surprise</span>
+            </button>
+            <div id="giftMessage" class="gift-message" hidden>
+              <span aria-hidden="true">💌</span>
+              <h4>A little gift from Enock</h4>
+              <p>My favorite gift is having you in my life. I hope your birthday is filled with all the joy you bring to mine. Love you always, Fay. 💖</p>
+            </div>
+          </section>
+
+          <section class="affection-card" aria-labelledby="affectionTitle">
+            <p class="eyebrow">A little love whenever you need it 💗</p>
+            <h3 id="affectionTitle">Choose a little moment of affection</h3>
+            <div class="affection-actions">
+              <button id="hugButton" class="affection-button" type="button">
+                <span aria-hidden="true">🤗</span>
+                <span>Send a hug</span>
+              </button>
+              <button id="kissButton" class="affection-button" type="button">
+                <span aria-hidden="true">😘</span>
+                <span>Send a kiss</span>
+              </button>
+            </div>
+            <div id="affectionStage" class="affection-stage" aria-hidden="true" hidden></div>
+            <p id="affectionStatus" class="affection-status" aria-live="polite">Tap a button whenever you need a smile.</p>
+          </section>
+
+          <section class="music-card" aria-labelledby="musicTitle">
+            <div class="music-heading">
+              <p class="eyebrow">Press play for a little birthday soundtrack 🎶</p>
+              <h3 id="musicTitle">A song picked for you</h3>
+            </div>
+            <div class="music-preview">
+              <span class="music-note" aria-hidden="true">🎶</span>
+              <p>A little soundtrack for your special day 💕</p>
+              <a class="music-link" href="https://youtu.be/GtTL76wmp7U?si=w4PB_PG-q7zFy9bD" target="_blank" rel="noopener noreferrer">
+                Listen on YouTube <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+
+          <article class="love-note">
+            <p class="eyebrow">Today is a beautiful reminder</p>
+            <h3>To my favorite person 💞</h3>
+            <p>Today is a beautiful reminder of how special our relationship is and how much you mean to me. Sometimes I find myself thinking about how lucky I am to have you in my life. From our little conversations to the laughter, the sweet moments, the silly jokes and even the small misunderstandings, every experience has become part of our beautiful story.</p>
+            <p>I want you to know that I don't take what we have for granted. You are someone I genuinely appreciate, someone whose presence brings happiness to my days and someone I want to keep creating beautiful memories with. I may not always have the perfect words to express how I feel, but I hope my actions will always remind you how special you are to me. ❤️</p>
+            <p>As we celebrate us, I wish for more happiness, deeper understanding, endless laughter, genuine trust, patience and countless unforgettable moments together. I know no relationship is perfect, but what matters is having two people who are willing to understand each other, communicate, forgive and keep choosing to grow together.</p>
+            <p>Thank you for being part of my journey, for the smiles, the beautiful memories and all the little things that make our connection special. I look forward to everything beautiful that lies ahead of us. May we never lose the friendship, happiness and affection that brought us together in the first place.</p>
+            <p>Here's to us, to our story, to every beautiful chapter we've written and to all the amazing chapters still waiting for us. I appreciate you more than words can explain. ❤️🥂</p>
+            <p class="love-note-signoff"><strong>Happy celebration to us, my favourite person. May our story keep getting more beautiful with time. 🥰💍❤️</strong></p>
+            <p class="signature">With love, Enock</p>
+          </article>
+
+          <section class="timeline-card" aria-labelledby="timelineTitle">
+            <p class="eyebrow">Little things that make love last 💗</p>
+            <h3 id="timelineTitle">Relationship timeline</h3>
+            <p class="timeline-disclaimer">These dates are playful placeholders, not real relationship milestones.</p>
+            <ol class="relationship-timeline">
+              <li>
+                <time datetime="2025-03-16">16 March 2025</time>
+                <h4>Making room for boundaries</h4>
+                <p>Healthy love respects time to yourself and with friends. Space is not rejection.</p>
+              </li>
+              <li>
+                <time datetime="2025-08-29">29 August 2025</time>
+                <h4>Choosing steady care</h4>
+                <p>Trust grows through consistent kindness and actions, not only grand gestures.</p>
+              </li>
+              <li>
+                <time datetime="2026-02-14">14 February 2026</time>
+                <h4>Growing through disagreements</h4>
+                <p>Listening, communicating, and resolving conflict respectfully help love grow stronger.</p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="details-card">
+            <h3>A few things about you</h3>
+            <dl>
+              <div>
+                <dt>Login username</dt>
+                <dd id="detailUsername">member</dd>
+              </div>
+              <div>
+                <dt>Favorite thing</dt>
+                <dd>Eating 😂😂</dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
